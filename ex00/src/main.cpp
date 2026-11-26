@@ -11,10 +11,27 @@
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
+#define HIT_MAX 10
 
 int	main(void)
 {
 	ClapTrap human("bob");
-
 	human.attack("skynet");
+	human.takeDamage(5);
+	human.beRepaired(3);
+	// test of death
+	human.takeDamage(20);
+	human.attack("skynet");
+	human.beRepaired(5);
+	// test energie
+	ClapTrap robot("robot");
+
+	int i = 0;
+	while (i < HIT_MAX)
+	{
+		robot.attack("bob");
+		i++;
+	}
+	robot.attack("bob");
+	robot.beRepaired(5);
 }
