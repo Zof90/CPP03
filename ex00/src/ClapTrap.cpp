@@ -13,6 +13,29 @@
 #include "ClapTrap.hpp"
 #include <iostream>
 
+
+
+ClapTrap::ClapTrap() : _name("Default"), _hit(10),
+    _energy(10), _damage(0)
+{
+    std::cout << "Default constructor ClapTrap called" << std::endl;
+}
+ClapTrap::ClapTrap(const ClapTrap &other)
+{
+    std::cout << "Copy constructor ClapTrap called" << std::endl;
+    *this = other;
+}
+ClapTrap &ClapTrap::operator=(const ClapTrap &other)
+{
+    if (this != &other)
+    {
+        _name = other._name;
+        _hit = other._hit;
+        _energy = other._energy;
+        _damage = other._damage;
+    }
+    return *this;
+}
 ClapTrap::ClapTrap(const std::string &name) : _name(name), _hit(10),
 	_energy(10), _damage(0)
 {
