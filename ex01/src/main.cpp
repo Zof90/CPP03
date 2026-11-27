@@ -14,6 +14,10 @@
 
 int	main(void)
 {
-	ScavTrap human("bob");
-	human.attack("skynet"); 
+	ScavTrap robot("robot");
+	robot.attack("bob");
+	robot.takeDamage(30);
+	robot.beRepaired(10);
+	robot.guardGate();
+	return (0);
 }

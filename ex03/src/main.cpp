@@ -14,8 +14,8 @@
 
 int	main(void)
 {
-	DiamonTrap human("bob");
+	DiamondTrap human("bob");
 	//human.attack("skynet");
-	human.whoAmi();
+	human.whoAmI();
 
 }

@@ -15,18 +15,16 @@
 # include "FragTrap.hpp"
 # include "ScavTrap.hpp"
 
-class DiamonTrap : public ScavTrap, public FragTrap
+class DiamondTrap : public ScavTrap, public FragTrap
 {
   public:
-	DiamonTrap(const std::string &name);
-	~DiamonTrap();
+	DiamondTrap();
+	DiamondTrap(const DiamondTrap &other);
+	DiamondTrap &operator=(const DiamondTrap &other);
+	DiamondTrap(const std::string &name);
+	~DiamondTrap();
 	using ScavTrap::attack;
-	void whoAmi();
-
-  protected:
-	using FragTrap::_damage;
-	using FragTrap::_hit;
-	using ScavTrap::_energy;
+	void whoAmI();
 
   private:
 	std::string _name;

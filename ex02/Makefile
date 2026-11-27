@@ -26,11 +26,13 @@ INCLUDES = -IINCLUDES
 
 CFILES = $(SRC_DIR)/main.cpp \
 		 $(SRC_DIR)/ClapTrap.cpp \
-		 $(SRC_DIR)/ScavTrap.cpp
+		 $(SRC_DIR)/ScavTrap.cpp \
+		 $(SRC_DIR)/FragTrap.cpp
 		 
 OFILES = $(CFILES:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 HEADER = INCLUDES/ClapTrap.hpp \
-		 INCLUDES/ScavTrap.hpp
+		 INCLUDES/ScavTrap.hpp \
+		 INCLUDES/FragTrap.hpp
 
 ## RULES
 

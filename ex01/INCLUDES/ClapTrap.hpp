@@ -13,7 +13,6 @@
 #ifndef CLAPTRAP_HPP
 # define CLAPTRAP_HPP
 # include <string>
-# define hit_max 10
 
 class ClapTrap
 {

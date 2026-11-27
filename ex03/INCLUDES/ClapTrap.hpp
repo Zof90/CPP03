@@ -13,11 +13,13 @@
 #ifndef CLAPTRAP_HPP
 # define CLAPTRAP_HPP
 # include <string>
-# define hit_max 10
 
 class ClapTrap
 {
   public:
+	ClapTrap();
+	ClapTrap(const ClapTrap &other);
+	ClapTrap &operator=(const ClapTrap &other);
 	ClapTrap(const std::string &name);
 	~ClapTrap();
 	void attack(const std::string &target);

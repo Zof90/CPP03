@@ -10,10 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScavTrap.hpp"
+#include "FragTrap.hpp"
 
 int	main(void)
 {
-	ScavTrap human("bob");
-	human.attack("skynet"); 
+	FragTrap robot("robot");
+	robot.attack("bob");
+	robot.takeDamage(30);
+	robot.beRepaired(10);
+	robot.highFivesGuys();
+	return (0);
 }

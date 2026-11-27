@@ -14,12 +14,29 @@
 #include "ScavTrap.hpp"
 #include <iostream>
 
+ScavTrap::ScavTrap() : ClapTrap()
+{
+	_hit = 100;
+	_energy = 50;
+	_damage = 20;
+	std::cout << "Default constructor ScavTrap called" << std::endl;
+}
 ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name)
 {
 	_hit = 100;
 	_energy = 50;
 	_damage = 20;
 	std::cout << "constructor ScavTrap called" << std::endl;
+}
+ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
+{
+	std::cout << "Copy constructor ScavTrap called" << std::endl;
+}
+ScavTrap &ScavTrap::operator=(const ScavTrap &other)
+{
+	if (this != &other)
+		ClapTrap::operator=(other);
+	return (*this);
 }
 ScavTrap::~ScavTrap()
 {
@@ -31,9 +48,10 @@ void ScavTrap::guardGate()
 }
 void ScavTrap::attack(const std::string &target)
 {
-	if (_hit || _energy)
+	if (_hit && _energy)
 	{
-		std::cout << "ClapTrap " << _name << " attack " << target;
+		std::cout << "ScavTrap " << _name << " attack " << target;
 		std::cout << " causing " << _damage << " points of damage!" << std::endl;
+		_energy--;
 	}
 }
