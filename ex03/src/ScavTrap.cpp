@@ -32,6 +32,7 @@ ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name)
 }
 ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
 {
+	_energyInitial = other._energyInitial;
 	std::cout << "Copy constructor ScavTrap called" << std::endl;
 }
 ScavTrap &ScavTrap::operator=(const ScavTrap &other)
@@ -39,7 +40,7 @@ ScavTrap &ScavTrap::operator=(const ScavTrap &other)
 	if (this != &other)
 	{
 		ClapTrap::operator=(other);
-		_energyInitial = _energy;
+		_energyInitial = other._energyInitial;
 	}
 	return (*this);
 }
