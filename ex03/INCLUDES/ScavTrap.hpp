@@ -24,5 +24,8 @@ class ScavTrap : virtual public ClapTrap
 	~ScavTrap();
 	void attack(const std::string &target);
 	void guardGate();
+
+  protected:
+	unsigned int _energyInitial;
 };
 #endif

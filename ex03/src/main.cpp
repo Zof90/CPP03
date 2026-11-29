@@ -15,7 +15,10 @@
 int	main(void)
 {
 	DiamondTrap human("bob");
-	//human.attack("skynet");
 	human.whoAmI();
-
+	human.attack("skynet");
+	human.takeDamage(30);
+	human.beRepaired(10);
+	human.guardGate();
+	human.highFivesGuys();
 }

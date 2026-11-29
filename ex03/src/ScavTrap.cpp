@@ -19,6 +19,7 @@ ScavTrap::ScavTrap() : ClapTrap()
 	_hit = 100;
 	_energy = 50;
 	_damage = 20;
+	_energyInitial = _energy;
 	std::cout << "Default constructor ScavTrap called" << std::endl;
 }
 ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name)
@@ -26,6 +27,7 @@ ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name)
 	_hit = 100;
 	_energy = 50;
 	_damage = 20;
+	_energyInitial = _energy;
 	std::cout << "constructor ScavTrap called" << std::endl;
 }
 ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
@@ -35,7 +37,10 @@ ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
 ScavTrap &ScavTrap::operator=(const ScavTrap &other)
 {
 	if (this != &other)
+	{
 		ClapTrap::operator=(other);
+		_energyInitial = _energy;
+	}
 	return (*this);
 }
 ScavTrap::~ScavTrap()
